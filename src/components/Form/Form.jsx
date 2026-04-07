@@ -36,17 +36,20 @@ const Form = () => {
     }))
   }
 
-  /*   const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
     try {
-      const res = await fetch("/api/plants", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://webbshop-2026-be-grupp-2.vercel.app/plants",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
         },
-        body: JSON.stringify(formData),
-      })
+      )
 
       const data = await res.json()
       console.log("Created plant:", data)
@@ -54,11 +57,11 @@ const Form = () => {
       console.error("Error creating plant:", err)
     }
   }
- */
-  const handleSubmit = async (e) => {
+
+  /*   const handleSubmit = async (e) => {
     e.preventDefault()
     console.log(JSON.stringify(formData))
-  }
+  } */
 
   return (
     <form onSubmit={handleSubmit}>
